@@ -226,6 +226,9 @@ Notat 27.07, idee de arhitectură pentru viitor — backlog, NU implementa acum.
 ## G7 — Library: cărți disponibile efectiv în română
 Notat 18.08, backlog — NU implementa acum. Extinde lista de cărți din Library (mai multe titluri). Când aplicația e pe română, adaugă cărți/conținut disponibil efectiv în limba română (nu doar titluri englezești netraduse) — necesită curatoriere de conținut nouă, posibil și un câmp de filtrare pe limbă (`availableInRo`). Temă pentru sesiune de conținut viitoare.
 
+## G8 — Extindere wearables
+Notat 25.08, backlog — NU implementa acum. După Oura (gata) și Ultrahuman (în curs de aplicare pentru acces developer), pe termen lung: Apple HealthKit + Google Health Connect (deblochează simultan Apple Watch, Samsung Galaxy Ring, RingConn, Amazfit — niciunul nu are API propriu, toate trec prin platformele native). Cost API: gratuit (doar 99$/an cont Apple Developer, standard pentru orice app iOS). Efort: schimbare arhitecturală (aplicație nativă), nu doar integrare OAuth simplă. De implementat după lansarea MVP-ului către primii 5 testeri.
+
 ---
 
 # ORDINEA ELEMENTELOR PE FIECARE TAB (referință permanentă)
