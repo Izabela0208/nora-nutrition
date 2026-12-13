@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { MODEL_FAST } from "../../lib/models";
 
 let voiceGuideCache = null;
 function loadVoiceGuide() {
@@ -56,7 +57,7 @@ ${cyclePhase ? `Cycle phase: ${cyclePhase.label}, day ${cyclePhase.day}.` : ""}`
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-haiku-4-5-20251001",
+        model: MODEL_FAST,
         max_tokens: 100,
         system: sys,
         messages: [{ role: "user", content: user }],

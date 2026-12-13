@@ -3,6 +3,7 @@ import { C, card, serif, sans, localDateStr } from "../noraTokens";
 import { PlusIcon, CheckIcon, ChevronIcon } from "../NoraIcons";
 import AtmosphereBackground from "../AtmosphereBackground";
 import { useLanguage, LANGUAGE_NAMES } from "../../lib/i18n/LanguageContext";
+import { MODEL_FAST } from "../../lib/models";
 
 const RECS_KEY  = "nora_boost_recs";
 
@@ -30,7 +31,7 @@ function callClaude(sys, user, maxTokens = 1200) {
   return fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "claude-haiku-4-5-20251001", system: sys, messages: [{ role: "user", content: user }], max_tokens: maxTokens }),
+    body: JSON.stringify({ model: MODEL_FAST, system: sys, messages: [{ role: "user", content: user }], max_tokens: maxTokens }),
   }).then(r => r.json()).then(d => d.content?.[0]?.text || "");
 }
 

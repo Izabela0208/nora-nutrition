@@ -203,6 +203,7 @@
   "common.disclaimer": "Informational only, not medical advice — talk to your doctor for guidance specific to you.",
 
   "asknora.error": "I'm having a little trouble right now. Please try again in a moment.",
+  "asknora.limitReached": "You've reached today's limit for this. Come back tomorrow.",
   "asknora.clear": "Clear",
   "asknora.hello": "Hello",
   "asknora.there": "there",
@@ -340,6 +341,7 @@
   "myday.plate.errorNetwork": "Couldn't reach the server. Check your connection and try again.",
   "myday.plate.errorUnclear": "Couldn't read this photo clearly. Try a different angle or better lighting.",
   "myday.plate.errorGeneric": "Something went wrong analysing this photo. Please try again.",
+  "myday.plate.limitReached": "You've reached today's limit for photo analysis — come back tomorrow.",
   "myday.barcode.title": "Scan Barcode",
   "myday.barcode.subtitle": "Open Food Facts · USDA FoodData Central",
   "myday.barcode.scanning": "Scanning automatically…",

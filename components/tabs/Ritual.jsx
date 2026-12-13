@@ -7,6 +7,7 @@ import { useLanguage } from "../../lib/i18n/LanguageContext";
 import challengesRo from "../../lib/i18n/content/challenges.ro";
 import conceptsRo from "../../lib/i18n/content/concepts.ro";
 import podcastsRo from "../../lib/i18n/content/podcasts.ro";
+import { MODEL_FAST } from "../../lib/models";
 
 // Merges the Romanian overlay (title/instruction/science) over an English challenge object
 // when the active language is "ro" and a translation exists for its id. AI-generated fallback
@@ -317,7 +318,7 @@ const reverseGeocodeCity = async (lat, lng) => {
 };
 
 const callClaude = async (sys, user) => {
-  const res = await fetch("/api/chat", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ model:"claude-haiku-4-5-20251001", max_tokens:400, system:sys, messages:[{ role:"user", content:user }] }) });
+  const res = await fetch("/api/chat", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ model:MODEL_FAST, max_tokens:400, system:sys, messages:[{ role:"user", content:user }] }) });
   const data = await res.json();
   return data.content?.map(b => b.text||"").join("")||"";
 };

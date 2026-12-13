@@ -9,6 +9,7 @@ import juicesRo from "../../lib/i18n/content/juices.ro";
 import dessertsRo from "../../lib/i18n/content/desserts.ro";
 import { useLanguage } from "../../lib/i18n/LanguageContext";
 import { supabase } from "../../lib/supabase";
+import { MODEL_FAST } from "../../lib/models";
 
 // Merges a Romanian overlay (keyed by recipe id) over the English base recipe. Ingredients
 // and category are intentionally never part of the overlay — see juices.ro.js/desserts.ro.js.
@@ -51,7 +52,7 @@ const SECTIONS = [
 const callClaude = async (sys, user, maxTokens = 1200) => {
   const res = await fetch("/api/chat", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "claude-haiku-4-5-20251001", max_tokens: maxTokens, system: sys, messages: [{ role: "user", content: user }] }),
+    body: JSON.stringify({ model: MODEL_FAST, max_tokens: maxTokens, system: sys, messages: [{ role: "user", content: user }] }),
   });
   const data = await res.json();
   return data.content?.map(b => b.text || "").join("") || "";

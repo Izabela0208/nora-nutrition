@@ -5,6 +5,8 @@ import AtmosphereBackground from "../AtmosphereBackground";
 import { BrowserMultiFormatReader, BarcodeFormat } from "@zxing/browser";
 import { useLanguage, LANGUAGE_NAMES } from "../../lib/i18n/LanguageContext";
 import challengesRo from "../../lib/i18n/content/challenges.ro";
+import { MODEL_VOICE } from "../../lib/models";
+import { supabase } from "../../lib/supabase";
 
 // Merges the Romanian overlay (title/instruction/science) over an English challenge object —
 // same helper as Ritual.jsx's trChallenge, duplicated locally (small, per-file pattern already
@@ -24,7 +26,7 @@ const MovementIcon = ({ size = 15, color = C.sage }) => (
 const callClaude = async (sys, user, maxTokens=800) => {
   const res = await fetch("/api/chat", {
     method:"POST", headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({ model:"claude-sonnet-4-5", max_tokens:maxTokens, system:sys, messages:[{role:"user",content:user}] }),
+    body:JSON.stringify({ model:MODEL_VOICE, max_tokens:maxTokens, system:sys, messages:[{role:"user",content:user}] }),
   });
   const data = await res.json();
   return data.content?.map(b=>b.text||"").join("")||"";
@@ -74,9 +76,13 @@ const resizeImageToJPEG = (file, maxDim = 1568, quality = 0.85) => new Promise((
 const callClaudeVision = async (sys, content, maxTokens) => {
   let res;
   try {
+    const { data: { session } } = await supabase.auth.getSession();
     res = await fetch("/api/chat", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "claude-sonnet-4-5", max_tokens: maxTokens, system: sys, messages: [{ role: "user", content }] }),
+      method: "POST", headers: {
+        "Content-Type": "application/json",
+        ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+      },
+      body: JSON.stringify({ model: MODEL_VOICE, max_tokens: maxTokens, system: sys, messages: [{ role: "user", content }], feature: "plate_photo" }),
     });
   } catch {
     throw new Error("NETWORK");
@@ -86,6 +92,7 @@ const callClaudeVision = async (sys, content, maxTokens) => {
   if (!contentType.includes("application/json")) throw new Error("BAD_RESPONSE");
   let data;
   try { data = await res.json(); } catch { throw new Error("BAD_RESPONSE"); }
+  if (data?.limitReached) throw new Error("LIMIT_REACHED");
   if (!res.ok) throw new Error(data?.error?.message || data?.error || "API_ERROR");
   const text = data.content?.map(b => b.text || "").join("") || "";
   if (!text) throw new Error("EMPTY_RESPONSE");
@@ -366,7 +373,8 @@ export default function MyDay({ profile, targets, entries, logMeal, updateMeal, 
       setEditPortions(Object.fromEntries(enriched.map((f, i) => [i, String(f.portion_grams)])));
     } catch (err) {
       const code = err?.message || "";
-      if (code === "UNSUPPORTED_FORMAT") setPlateError(t("myday.plate.errorFormat"));
+      if (code === "LIMIT_REACHED") setPlateError(t("myday.plate.limitReached"));
+      else if (code === "UNSUPPORTED_FORMAT") setPlateError(t("myday.plate.errorFormat"));
       else if (code === "TOO_LARGE") setPlateError(t("myday.plate.errorTooLarge"));
       else if (code === "NETWORK") setPlateError(t("myday.plate.errorNetwork"));
       else if (code === "READ_FAILED" || code === "BAD_RESPONSE" || code === "EMPTY_RESPONSE" || code === "parse error") setPlateError(t("myday.plate.errorUnclear"));

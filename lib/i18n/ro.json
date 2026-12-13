@@ -203,6 +203,7 @@
   "common.disclaimer": "Informativ, nu constituie sfat medical — discută cu medicul tău pentru îndrumare specifică ție.",
 
   "asknora.error": "Am o mică problemă tehnică acum. Te rog încearcă din nou peste puțin timp.",
+  "asknora.limitReached": "Ai ajuns la limita de azi pentru acest tip de răspuns — revino mâine.",
   "asknora.clear": "Șterge",
   "asknora.hello": "Bună",
   "asknora.there": "acolo",
@@ -340,6 +341,7 @@
   "myday.plate.errorNetwork": "Nu am putut contacta serverul. Verifică-ți conexiunea și încearcă din nou.",
   "myday.plate.errorUnclear": "Nu am putut citi clar această poză. Încearcă alt unghi sau lumină mai bună.",
   "myday.plate.errorGeneric": "Ceva nu a funcționat la analiza acestei poze. Te rugăm să încerci din nou.",
+  "myday.plate.limitReached": "Ai ajuns la limita de azi pentru analiza foto — revino mâine.",
   "myday.barcode.title": "Scanează cod de bare",
   "myday.barcode.subtitle": "Open Food Facts · USDA FoodData Central",
   "myday.barcode.scanning": "Se scanează automat…",

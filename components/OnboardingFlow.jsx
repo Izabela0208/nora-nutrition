@@ -2,6 +2,7 @@ import { useState } from "react";
 import { C, card, serif, sans, inp } from "./noraTokens";
 import { NoraAvatar } from "./NoraIcons";
 import { LANGUAGES, LANGUAGE_NAMES, useLanguage } from "../lib/i18n/LanguageContext";
+import { MODEL_VOICE } from "../lib/models";
 
 // Stored verbatim in profile.goals / profile.activity and matched elsewhere (Me.jsx, AI
 // prompts) by exact English string — kept untranslated so those comparisons keep working.
@@ -32,7 +33,7 @@ export default function OnboardingFlow({ onComplete }) {
   const callClaude = async (sys, user, maxTokens=1200) => {
     const res = await fetch("/api/chat", {
       method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({ model:"claude-sonnet-4-5", max_tokens:maxTokens, system:sys, messages:[{role:"user",content:user}] }),
+      body:JSON.stringify({ model:MODEL_VOICE, max_tokens:maxTokens, system:sys, messages:[{role:"user",content:user}] }),
     });
     const data = await res.json();
     return data.content?.map(b=>b.text||"").join("")||"";

@@ -3,19 +3,27 @@ import { C, card, serif, sans } from "../noraTokens";
 import { NoraAvatar } from "../NoraIcons";
 import AtmosphereBackground from "../AtmosphereBackground";
 import { LANGUAGE_NAMES, useLanguage } from "../../lib/i18n/LanguageContext";
+import { MODEL_VOICE } from "../../lib/models";
+import { supabase } from "../../lib/supabase";
 
 async function callClaude(msgs, sys, maxTokens = 1000) {
+  const { data: { session } } = await supabase.auth.getSession();
   const res = await fetch("/api/chat", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+    },
     body: JSON.stringify({
-      model: "claude-sonnet-4-5",
+      model: MODEL_VOICE,
       system: sys,
       messages: msgs,
       max_tokens: maxTokens,
+      feature: "ask_nora",
     }),
   });
   const data = await res.json();
+  if (data.limitReached) throw new Error("LIMIT_REACHED");
   if (data.error) throw new Error(data.error);
   return data.content?.[0]?.text || "";
 }
@@ -243,8 +251,8 @@ RESPONSE STYLE:
     try {
       const reply = await callClaude(context, buildSystem(), 1000);
       await sendMessage("assistant", reply);
-    } catch {
-      await sendMessage("assistant", t("asknora.error"));
+    } catch (err) {
+      await sendMessage("assistant", err?.message === "LIMIT_REACHED" ? t("asknora.limitReached") : t("asknora.error"));
     }
     setLoading(false);
   };

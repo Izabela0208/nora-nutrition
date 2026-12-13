@@ -1,3 +1,5 @@
+import { MODEL_VOICE } from "../../lib/models";
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -53,8 +55,9 @@ Rules:
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-4-5",
+        model: MODEL_VOICE,
         max_tokens: 2000,
+        thinking: { type: "between_tools" },
         system: sys,
         messages: [{ role: "user", content: user }],
       }),

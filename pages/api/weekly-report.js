@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { MODEL_VOICE } from "../../lib/models";
 
 let voiceGuideCache = null;
 function loadVoiceGuide() {
@@ -63,8 +64,9 @@ ${cyclePhaseLabel ? `Currently in the ${cyclePhaseLabel} phase.` : ""}`;
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-4-5",
+        model: MODEL_VOICE,
         max_tokens: 300,
+        thinking: { type: "between_tools" },
         system: sys,
         messages: [{ role: "user", content: user }],
       }),
